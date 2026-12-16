@@ -3,136 +3,134 @@
 <html lang="ky">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ABU GAMES</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABU GAMES - Free Fire</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
-header{background:#151515;padding:22px;text-align:center;border-bottom:2px solid #d5a52a}
-header h1{color:#e6b83f;margin:0;font-size:30px}
-header p{color:#aaa;margin:7px 0 0}
-main{max-width:950px;margin:auto;padding:18px}
-input,select,button{width:100%;padding:13px;border-radius:9px;border:1px solid #444;background:#171717;color:white;font-size:15px}
-input{margin-bottom:15px}
-h2{color:#e6b83f}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.card{background:#171717;border:1px solid #383838;border-radius:12px;padding:15px;text-align:center}
-.card h3{color:#e6b83f}
-.card button{background:#d5a52a;color:#111;border:0;font-weight:bold;margin-top:10px}
-.order{background:#171717;padding:18px;border-radius:12px;margin-top:22px}
-label{display:block;margin:12px 0 6px;color:#ccc}
-.gold{color:#e6b83f}
+body{margin:0;background:#090909;color:white;font-family:Arial}
+header{padding:18px;background:#151515;border-bottom:2px solid #dba928}
+.logo{font-size:25px;font-weight:bold;color:#f5bd35}
+.logo span{color:white}
+main{max-width:850px;margin:auto;padding:15px}
+.search{width:100%;padding:15px;border-radius:14px;background:#191919;color:white;border:1px solid #444;font-size:16px;margin:15px 0}
+.banner{background:linear-gradient(120deg,#251044,#10172d,#54200e);padding:25px;border-radius:17px;margin-bottom:20px}
+.banner h1{color:#ffca38;margin:0 0 8px}
+.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:18px}
+.tabs button{background:#222;color:white;border:0;border-radius:20px;padding:12px 18px;white-space:nowrap}
+.tabs button.active{background:#f4bd31;color:black;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#191919;border:1px solid #383838;border-radius:15px;overflow:hidden}
+.picture{height:125px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#123b70,#090d18);font-size:65px}
+.picture.voucher{background:linear-gradient(130deg,#35105a,#15102c);font-size:48px}
+.info{padding:12px}
+.info h3{font-size:15px;margin:0 0 10px;min-height:35px}
+.price{color:#ffc52e;font-size:21px;font-weight:bold;margin:8px 0}
+.info button,.submit{width:100%;padding:12px;background:#f4bd31;color:#111;border:0;border-radius:10px;font-weight:bold;font-size:15px}
+.order{margin-top:25px;background:#191919;padding:18px;border-radius:15px}
+.order h2{color:#f4bd31}
+input,select{width:100%;padding:13px;background:#101010;border:1px solid #444;color:white;border-radius:9px;margin:7px 0}
+label{display:block;margin-top:12px;color:#ccc}
+#message{color:#f4bd31;line-height:1.5}
 footer{text-align:center;color:#888;padding:25px}
-button:active{opacity:.8}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
-<header>
-<h1>ABU GAMES</h1>
-<p>Оюндар үчүн алмаздар жана ваучерлер</p>
-</header>
+<header><div class="logo">♛ ABU <span>GAMES</span></div></header>
 <main>
-<input id="search" placeholder="Товар издөө..." oninput="filterProducts()">
-<h2>Оюндар жана кызматтар</h2>
-<div class="products" id="products">
-<div class="card" data-name="Free Fire">
-<h3>🔥 Free Fire</h3><p>Алмаздар жана ваучерлер</p>
-<button onclick="showPackages('ff')">Тандоо</button></div>
-<div class="card" data-name="PUBG Mobile">
-<h3>🎮 PUBG Mobile</h3><p>UC пакеттер</p>
-<button onclick="showPackages('pubg')">Тандоо</button></div>
-<div class="card" data-name="Mobile Legends">
-<h3>⚔️ Mobile Legends</h3><p>Diamonds жана Pass</p>
-<button onclick="showPackages('ml')">Тандоо</button></div>
-<div class="card" data-name="Roblox">
-<h3>🟩 Roblox</h3><p>Robux</p>
-<button onclick="showPackages('roblox')">Тандоо</button></div>
-<div class="card" data-name="Steam">
-<h3>💻 Steam</h3><p>Баланс</p>
-<button onclick="showPackages('steam')">Тандоо</button></div>
-<div class="card" data-name="Telegram">
-<h3>✈️ Telegram</h3><p>Premium жана Stars</p>
-<button onclick="showPackages('tg')">Тандоо</button></div>
-<div class="card" data-name="Discord">
-<h3>💬 Discord</h3><p>Nitro</p>
-<button onclick="showPackages('discord')">Тандоо</button></div>
+<input class="search" id="search" placeholder="Товар издөө..." oninput="searchItems()">
+<div class="banner">
+<h1>FREE FIRE</h1>
+<p>💎 Алмаздар • 🎟 Ваучерлер • 👑 Мүчөлүктөр</p>
 </div>
+
+<div class="tabs">
+<button class="active" onclick="category('all',this)">Баары</button>
+<button onclick="category('diamond',this)">💎 Алмаздар</button>
+<button onclick="category('voucher',this)">🎟 Ваучерлер</button>
+</div>
+
+<div class="grid" id="products"></div>
 
 <div class="order" id="order">
 <h2>Заказ берүү</h2>
-<p id="selected">Алгач оюнду тандаңыз.</p>
-<label>Пакетти тандаңыз</label>
-<select id="package" onchange="updatePrice()">
-<option value="">Пакет тандалган жок</option>
-</select>
-<h3>Баасы: <span class="gold" id="price">0</span> сом</h3>
-<label>Оюн ID / UID</label>
-<input id="uid" placeholder="Оюндагы ID номер">
-<label>Төлөм ыкмасы (демо)</label>
+<p id="chosen">Товар тандаңыз</p>
+<label>Free Fire UID</label>
+<input id="uid" placeholder="Оюн ID номери">
+<label>Төлөм ыкмасы</label>
 <select id="payment">
 <option>MBank</option>
 <option>O!Bank</option>
 <option>Элкарт</option>
 </select>
-<button style="background:#d5a52a;color:#111;font-weight:bold" onclick="makeOrder()">Заказды текшерүү</button>
-<p id="result" class="gold"></p>
+<h3 id="total">Баасы: 0 сом</h3>
+<button class="submit" onclick="makeOrder()">Заказды текшерүү</button>
+<p id="message">Демо версия: чыныгы төлөм жүргүзүлбөйт.</p>
 </div>
 </main>
-<footer>© 2026 ABU GAMES | DEMO VERSION</footer>
+<footer>© ABU GAMES 2026</footer>
 
 <script>
-const data={
-ff:[
-["110 алмаз",70],["220 алмаз",140],["341 алмаз",210],
-["572 алмаз",350],["1 166 алмаз",700],
-["2 398 алмаз",1400],["6 160 алмаз",3500],
-["Жумалык ваучер (7 күн)",150],
-["Айлык ваучер (30 күн)",650]
-],
-pubg:[["60 UC",70],["325 UC",350],["660 UC",700],["1800 UC",1750],["3850 UC",3500]],
-ml:[["86 Diamonds",70],["172 Diamonds",140],["257 Diamonds",210],["Weekly Pass",150],["Twilight Pass",700]],
-roblox:[["400 Robux",350],["800 Robux",700],["1700 Robux",1400]],
-steam:[["100 сом баланс",100],["300 сом баланс",300],["500 сом баланс",500],["1000 сом баланс",1000]],
-tg:[["Telegram Premium 1 ай",250],["Telegram Premium 3 ай",650],["Telegram Stars 100",150],["Telegram Stars 500",700]],
-discord:[["Nitro 1 ай",500],["Nitro Basic 1 ай",250]]
-};
-let current="";
-function showPackages(game){
-current=game;
-let names={ff:"Free Fire",pubg:"PUBG Mobile",ml:"Mobile Legends",roblox:"Roblox",steam:"Steam",tg:"Telegram",discord:"Discord"};
-document.getElementById("selected").textContent=names[game];
-let select=document.getElementById("package");
-select.innerHTML='<option value="">Пакет тандаңыз</option>';
-data[game].forEach((item,i)=>{
-let option=document.createElement("option");
-option.value=i;
-option.textContent=item[0]+" — "+item[1]+" сом";
-select.appendChild(option);
+const items=[
+["110 алмаз",70,"💎","diamond"],
+["220 алмаз",140,"💎","diamond"],
+["341 алмаз",210,"💎","diamond"],
+["572 алмаз",350,"💎","diamond"],
+["1 166 алмаз",700,"💎","diamond"],
+["2 398 алмаз",1400,"💎","diamond"],
+["6 160 алмаз",3500,"💎","diamond"],
+["Жумалык ваучер (7 күн)",150,"🎟","voucher"],
+["Weekly Lite",100,"🎁","voucher"],
+["Айлык ваучер (30 күн)",650,"👑","voucher"],
+["Level Up Pass",250,"⚡","voucher"]
+];
+
+let selected=null;
+let activeCategory="all";
+
+function render(){
+let grid=document.getElementById("products");
+grid.innerHTML="";
+items.forEach((item,index)=>{
+if(activeCategory!=="all"&&item[3]!==activeCategory)return;
+let card=document.createElement("div");
+card.className="card";
+card.innerHTML=`
+<div class="picture ${item[3]}">${item[2]}</div>
+<div class="info">
+<h3>${item[0]}</h3>
+<div class="price">${item[1]} сом</div>
+<button onclick="choose(${index})">＋ Тандоо</button>
+</div>`;
+grid.appendChild(card);
 });
-document.getElementById("price").textContent="0";
-document.getElementById("result").textContent="";
+}
+function category(cat,button){
+activeCategory=cat;
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+render();
+}
+function choose(index){
+selected=items[index];
+document.getElementById("chosen").textContent=selected[0];
+document.getElementById("total").textContent="Баасы: "+selected[1]+" сом";
 document.getElementById("order").scrollIntoView({behavior:"smooth"});
 }
-function updatePrice(){
-let i=document.getElementById("package").value;
-document.getElementById("price").textContent=i===""?"0":data[current][i][1];
-}
-function makeOrder(){
-let i=document.getElementById("package").value;
-let uid=document.getElementById("uid").value.trim();
-if(!current||i===""){alert("Пакетти тандаңыз");return;}
-if(!uid){alert("Оюн ID номерин жазыңыз");return;}
-let item=data[current][i];
-document.getElementById("result").textContent=
-"ДЕМО ЗАКАЗ: "+item[0]+" | "+item[1]+" сом | "+document.getElementById("payment").value+
-". Бул тесттик сайт: төлөм алынбайт, товар жеткирилбейт.";
-}
-function filterProducts(){
+function searchItems(){
 let q=document.getElementById("search").value.toLowerCase();
 document.querySelectorAll(".card").forEach(card=>{
-card.style.display=card.dataset.name.toLowerCase().includes(q)?"block":"none";
+card.style.display=card.innerText.toLowerCase().includes(q)?"block":"none";
 });
 }
+function makeOrder(){
+let uid=document.getElementById("uid").value.trim();
+if(!selected){alert("Товар тандаңыз");return;}
+if(!uid){alert("UID жазыңыз");return;}
+document.getElementById("message").textContent=
+"ДЕМО ЗАКАЗ: "+selected[0]+" — "+selected[1]+" сом. Төлөм алынган жок.";
+}
+render();
 </script>
 </body>
 </html>
